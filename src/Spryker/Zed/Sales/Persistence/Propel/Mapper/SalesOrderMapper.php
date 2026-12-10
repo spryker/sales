@@ -14,6 +14,7 @@ use Generated\Shared\Transfer\OrderTransfer;
 use Generated\Shared\Transfer\SpySalesOrderAddressEntityTransfer;
 use Generated\Shared\Transfer\SpySalesOrderEntityTransfer;
 use Generated\Shared\Transfer\TotalsTransfer;
+use Orm\Zed\Sales\Persistence\Map\SpySalesOrderTableMap;
 use Orm\Zed\Sales\Persistence\SpySalesOrder;
 use Orm\Zed\Sales\Persistence\SpySalesOrderAddress;
 use Orm\Zed\Sales\Persistence\SpySalesOrderItem;
@@ -21,6 +22,17 @@ use Propel\Runtime\Collection\Collection;
 
 class SalesOrderMapper
 {
+    /**
+     * @param array<string, mixed> $salesOrderRow
+     */
+    public function mapSalesOrderSummaryRowToOrderTransfer(array $salesOrderRow, OrderTransfer $orderTransfer): OrderTransfer
+    {
+        return $orderTransfer
+            ->setIdSalesOrder((int)$salesOrderRow[SpySalesOrderTableMap::COL_ID_SALES_ORDER])
+            ->setOrderReference($salesOrderRow[SpySalesOrderTableMap::COL_ORDER_REFERENCE])
+            ->setCreatedAt($salesOrderRow[SpySalesOrderTableMap::COL_CREATED_AT]);
+    }
+
     /**
      * @param array<\Orm\Zed\Sales\Persistence\SpySalesOrder> $orderEntities
      * @param \Generated\Shared\Transfer\OrderListTransfer $orderListTransfer

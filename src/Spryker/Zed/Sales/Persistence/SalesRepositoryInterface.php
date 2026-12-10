@@ -63,6 +63,8 @@ interface SalesRepositoryInterface
 
     public function getOrderCollection(OrderCriteriaTransfer $orderCriteriaTransfer): OrderCollectionTransfer;
 
+    public function getOrderSummaryCollection(OrderCriteriaTransfer $orderCriteriaTransfer): OrderCollectionTransfer;
+
     public function findOrderWithoutItems(OrderFilterTransfer $orderFilterTransfer): ?OrderTransfer;
 
     /**

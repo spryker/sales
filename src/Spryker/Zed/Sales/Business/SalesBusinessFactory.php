@@ -82,6 +82,7 @@ use Spryker\Zed\Sales\Business\OrderWriter\SalesOrderWriter;
 use Spryker\Zed\Sales\Business\OrderWriter\SalesOrderWriterInterface;
 use Spryker\Zed\Sales\Business\Reader\OrderItemReader;
 use Spryker\Zed\Sales\Business\Reader\OrderItemReaderInterface;
+use Spryker\Zed\Sales\Business\Reader\OrderMailTemplatePreviewReader;
 use Spryker\Zed\Sales\Business\Reader\OrderReader as SalesOrderReader;
 use Spryker\Zed\Sales\Business\Reader\OrderReaderInterface as SalesOrderReaderInterface;
 use Spryker\Zed\Sales\Business\SearchReader\OrderSearchReader;
@@ -326,6 +327,14 @@ class SalesBusinessFactory extends AbstractBusinessFactory
             $this->getHydrateOrderPlugins(),
             $this->getOrderItemExpanderPlugins(),
             $this->getCustomerOrderAccessCheckPlugins(),
+        );
+    }
+
+    public function createOrderMailTemplatePreviewReader(): OrderMailTemplatePreviewReader
+    {
+        return new OrderMailTemplatePreviewReader(
+            $this->getRepository(),
+            $this->createOrderReader(),
         );
     }
 

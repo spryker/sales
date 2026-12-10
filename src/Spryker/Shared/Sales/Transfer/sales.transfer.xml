@@ -616,4 +616,24 @@
         <property name="orderDateTo" type="string"/>
     </transfer>
 
+    <transfer name="MailTemplatePreviewEntity" strict="true">
+        <property name="identifier" type="string"/>
+        <property name="label" type="string"/>
+        <property name="data" type="array" singular="dataItem" associative="true" description="The record as an array of its transfer, filled when the record is read by its identifier."/>
+    </transfer>
+
+    <transfer name="MailTemplatePreviewEntityCollection" strict="true">
+        <property name="mailTemplatePreviewEntities" type="MailTemplatePreviewEntity[]" singular="mailTemplatePreviewEntity"/>
+    </transfer>
+
+    <transfer name="MailTemplatePreviewEntityConditions" strict="true">
+        <property name="searchTerm" type="string"/>
+        <property name="identifiers" type="string[]" singular="identifier"/>
+        <property name="limit" type="int"/>
+    </transfer>
+
+    <transfer name="MailTemplatePreviewEntityCriteria" strict="true">
+        <property name="mailTemplatePreviewEntityConditions" type="MailTemplatePreviewEntityConditions"/>
+    </transfer>
+
 </transfers>

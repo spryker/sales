@@ -59,6 +59,15 @@ class SalesRepository extends AbstractRepository implements SalesRepositoryInter
     protected const COL_FK_SALES_ORDER = 'fk_sales_order';
 
     /**
+     * @var list<string>
+     */
+    protected const array SALES_ORDER_SUMMARY_COLUMNS = [
+        SpySalesOrderTableMap::COL_ID_SALES_ORDER,
+        SpySalesOrderTableMap::COL_ORDER_REFERENCE,
+        SpySalesOrderTableMap::COL_CREATED_AT,
+    ];
+
+    /**
      * @var string
      */
     protected const ALIAS_LATEST_TOTALS = 'latest_totals';
@@ -453,6 +462,39 @@ class SalesRepository extends AbstractRepository implements SalesRepositoryInter
 
         foreach ($salesOrderEntitiesIndexedByIdSalesOrder as $salesOrderEntity) {
             $orderCollectionTransfer->addOrder($this->createOrderTransfer($salesOrderEntity));
+        }
+
+        return $orderCollectionTransfer;
+    }
+
+    public function getOrderSummaryCollection(OrderCriteriaTransfer $orderCriteriaTransfer): OrderCollectionTransfer
+    {
+        $orderCollectionTransfer = new OrderCollectionTransfer();
+        $salesOrderQuery = $this->applySalesOrderFilters(
+            $this->getFactory()->createSalesOrderQuery(),
+            $orderCriteriaTransfer,
+        );
+
+        /** @var \ArrayObject<array-key, \Generated\Shared\Transfer\SortTransfer> $sortTransfers */
+        $sortTransfers = $orderCriteriaTransfer->getSortCollection();
+        $salesOrderQuery = $this->applySorting($salesOrderQuery, $sortTransfers);
+
+        $paginationTransfer = $orderCriteriaTransfer->getPagination();
+        if ($paginationTransfer) {
+            $salesOrderQuery = $this->applyPagination($salesOrderQuery, $paginationTransfer);
+            $orderCollectionTransfer->setPagination($paginationTransfer);
+        }
+
+        /** @var \Propel\Runtime\Collection\ArrayCollection $salesOrderRows */
+        $salesOrderRows = $salesOrderQuery
+            ->select(static::SALES_ORDER_SUMMARY_COLUMNS)
+            ->find();
+        $salesOrderMapper = $this->getFactory()->createSalesOrderMapper();
+
+        foreach ($salesOrderRows as $salesOrderRow) {
+            $orderCollectionTransfer->addOrder(
+                $salesOrderMapper->mapSalesOrderSummaryRowToOrderTransfer($salesOrderRow, new OrderTransfer()),
+            );
         }
 
         return $orderCollectionTransfer;
